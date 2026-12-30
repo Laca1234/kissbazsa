@@ -1,0 +1,3 @@
+import type {MetadataRoute} from 'next';import {createClient} from '@/lib/supabase/server';
+export const dynamic='force-dynamic';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';const s=createClient();const {data}=s?await s.from('cars').select('slug,updated_at'):{data:[]};return [{url:base,changeFrequency:'weekly',priority:1},{url:`${base}/gallery`,changeFrequency:'daily',priority:.9},...(data||[]).map(c=>({url:`${base}/cars/${c.slug}`,lastModified:new Date(c.updated_at),changeFrequency:'monthly' as const,priority:.7}))]}

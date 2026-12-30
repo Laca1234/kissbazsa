@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main className="login-wrap"><div className="login-card"><span className="eyebrow text-muted">404 / Nem található</span><h1>Ez az oldal nem elérhető.</h1><p className="text-muted">Lehet, hogy a hivatkozás megváltozott, vagy az autó még nem került be a galériába.</p><Link className="button-dark mt-5" href="/gallery">Vissza a galériához</Link></div></main>}

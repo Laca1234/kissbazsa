@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import {SiteHeader} from '@/components/site-header';import {CarAlbumSection} from '@/components/car-album-section';import {getAlbumEntries} from '@/lib/albums';
+export const metadata:Metadata={title:'Autók',description:'Az autóalbum összes autója.',alternates:{canonical:'/gallery'}};export const revalidate=0;
+export default async function Gallery(){const entries=await getAlbumEntries();return <><SiteHeader cars={entries.flatMap(entry=>entry.car?[{slug:entry.car.slug,name:entry.car.name}]:[])}/><main className="album-list shell page-album-list">{entries.map(entry=><CarAlbumSection key={entry.car?.id||`placeholder-${entry.index}`} entry={entry}/>)}</main></>}

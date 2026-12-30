@@ -1,0 +1,2 @@
+import type {SupabaseClient} from '@supabase/supabase-js';import type {Database} from '@/types/database';
+export async function signedImageUrl(supabase:SupabaseClient<Database>,path:string|null){if(!path)return null;const normalized=path.includes('/storage/v1/object/public/car-gallery/')?path.split('/storage/v1/object/public/car-gallery/')[1]:path;const {data,error}=await supabase.storage.from('car-gallery').createSignedUrl(normalized,3600);return error?null:data.signedUrl;}
